@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clarity Rx — Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Calibri", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a2e;
+    line-height: 1.55;
+    font-size: 10.5pt;
+    background: #ffffff;
+  }
+  /* ── COVER PAGE ─────────────────────────────────────────── */
+  .cover {
+    height: 100vh;
+    min-height: 260mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+    background: linear-gradient(135deg, #06121d 0%, #0d2540 50%, #06121d 100%);
+    color: #ffffff;
+    padding: 40mm 20mm;
+    margin: -18mm -16mm;
+  }
+  .cover .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid #00e5a0;
+    border-radius: 999px;
+    color: #00e5a0;
+    font-size: 9pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    font-size: 38pt;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #00e5a0 0%, #5fb3ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  .cover h2 {
+    font-size: 16pt;
+    font-weight: 400;
+    margin: 0 0 50px 0;
+    color: #c0d4e8;
+    letter-spacing: 1px;
+  }
+  .cover .meta {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 14px;
+    padding: 24px 36px;
+    width: 70%;
+    max-width: 480px;
+    text-align: left;
+  }
+  .cover .meta dl { margin: 0; padding: 0; }
+  .cover .meta dt {
+    color: #00e5a0;
+    font-size: 9pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+  .cover .meta dt:first-child { margin-top: 0; }
+  .cover .meta dd {
+    color: #ffffff;
+    font-size: 13pt;
+    margin: 4px 0 0 0;
+    font-weight: 500;
+  }
+  .cover .footer {
+    position: absolute;
+    bottom: 30mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #5d7fa0;
+    font-size: 9pt;
+    letter-spacing: 1px;
+  }
+  /* ── BODY PAGES ─────────────────────────────────────────── */
+  h1.section {
+    font-size: 22pt;
+    color: #06121d;
+    margin: 0 0 4px 0;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #00b884;
+    page-break-before: always;
+  }
+  h1.section:first-of-type { page-break-before: auto; }
+  h1.section .num {
+    color: #00b884;
+    font-weight: 800;
+    margin-right: 10px;
+  }
+  h2.sub {
+    font-size: 14pt;
+    color: #0d2540;
+    margin: 22px 0 8px 0;
+    padding-left: 10px;
+    border-left: 4px solid #00e5a0;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #0d2540;
+    margin: 16px 0 6px 0;
+  }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  strong { color: #06121d; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9.5pt;
+    background: #f0f4f8;
+    color: #c0392b;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #06121d;
+    color: #c0d4e8;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    overflow-x: auto;
+    page-break-inside: avoid;
+    border-left: 3px solid #00e5a0;
+  }
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #0d2540;
+    color: #ffffff;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e0e8f0;
+  }
+  tr:nth-child(even) td { background: #f7faff; }
+  blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    background: #f0fbf6;
+    border-left: 4px solid #00b884;
+    color: #0d2540;
+    font-size: 10pt;
+    border-radius: 0 6px 6px 0;
+  }
+  .screenshot {
+    margin: 18px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .screenshot img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d0dce8;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+  .screenshot .caption {
+    font-size: 9pt;
+    color: #5d7fa0;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .arch-diagram {
+    background: #06121d;
+    color: #00e5a0;
+    padding: 18px 22px;
+    border-radius: 10px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.35;
+    white-space: pre;
+    page-break-inside: avoid;
+    text-align: left;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .pill-method-get { background: #d4f4e1; color: #006b3c; }
+  .pill-method-post { background: #fde4d4; color: #b04a00; }
+  .placeholder {
+    border: 2px dashed #b0c0d0;
+    padding: 30px;
+    text-align: center;
+    color: #7a8d9e;
+    font-style: italic;
+    border-radius: 8px;
+    margin: 14px 0;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #d0dce8;
+    margin: 24px 0;
+  }
+  .end {
+    text-align: center;
+    color: #5d7fa0;
+    font-style: italic;
+    margin: 40px 0 0 0;
+    letter-spacing: 2px;
+    font-size: 10pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════ COVER PAGE ════════ -->
+<section class="cover">
+  <div class="badge">Project Report</div>
+  <h1>Clarity Rx</h1>
+  <h2>The Guardian — AI-Powered Medical Prescription Assistant</h2>
+  <div class="meta">
+    <dl>
+      <dt>Student Name</dt>
+      <dd>Deepali Kumari</dd>
+      <dt>Student ID</dt>
+      <dd>2025TM93210</dd>
+      <dt>Course Name</dt>
+      <dd>Full Stack Application Development</dd>
+      <dt>Submission Date</dt>
+      <dd>May 9, 2026</dd>
+    </dl>
+  </div>
+  <div class="footer">Built with React · FastAPI · Google Gemini · Pinecone · MongoDB Atlas</div>
+</section>
+
+<!-- ════════ 1. PROBLEM STATEMENT ════════ -->
+<h1 class="section"><span class="num">01.</span>Problem Statement</h1>
+
+<h2 class="sub">What Issue Does This System Solve?</h2>
+<p>Medical prescriptions in India and many developing markets are still handwritten, often with poor legibility. Patients face four critical problems:</p>
+<ol>
+  <li><strong>Illegible handwriting</strong> leads to misinterpreted dosages and incorrect dispensing at pharmacies.</li>
+  <li><strong>Drug-Drug Interactions (DDIs)</strong> between newly prescribed and existing medicines cause adverse reactions that go unnoticed.</li>
+  <li><strong>Food and lifestyle interactions</strong> (e.g. alcohol with antibiotics, grapefruit with statins) are rarely communicated.</li>
+  <li><strong>Cost burden</strong>: patients are unaware that cheaper generic alternatives exist for many branded drugs.</li>
+</ol>
+<p>Additionally, when a patient takes self-prescribed Over-The-Counter (OTC) medicines, there is no automated way to verify whether they conflict with their existing prescription.</p>
+
+<h2 class="sub">Why Is It Useful?</h2>
+<p><strong>Clarity Rx (The Guardian)</strong> combines Vision AI (Google Gemini), retrieval-augmented generation (Pinecone + LangGraph), and a clinical knowledge base to:</p>
+<ul>
+  <li>Convert messy handwritten prescriptions into structured, machine-readable data.</li>
+  <li>Run a <strong>Guardian Safety Shield</strong> that automatically checks every uploaded prescription for DDIs, food interactions, lifestyle warnings, and generic alternatives.</li>
+  <li>Provide a <strong>multilingual conversational AI</strong> (English / Hindi / Tamil etc.) that lets patients ask questions like <em>"Can I drink coffee with this medicine?"</em>.</li>
+  <li>Maintain a <strong>personalized OTC checker</strong> that warns patients before they self-medicate.</li>
+</ul>
+<p>The result is a clinical-grade safety net that improves patient outcomes, reduces medication errors, and democratizes access to pharmacological knowledge.</p>
+
+<!-- ════════ 2. ARCHITECTURE ════════ -->
+<h1 class="section"><span class="num">02.</span>Architecture Diagram</h1>
+
+<div class="arch-diagram">┌─────────────────────────────────────────────────────────────────┐
+│                    React + Vite Frontend                        │
+│        (Login, Dashboard, FileUpload, Chat, OTC List)           │
+│                       Port :5173                                │
+└──────────────────────────────┬──────────────────────────────────┘
+                               │ REST / JSON over HTTP
+                               ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    FastAPI Backend (Python)                     │
+│   /api/auth   /api/prescriptions   /api/chat   /api/otc         │
+│                       Port :8000                                │
+└────┬────────────────┬──────────────────┬──────────────────┬─────┘
+     │                │                  │                  │
+     ▼                ▼                  ▼                  ▼
+┌─────────┐   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐
+│ MongoDB │   │   Pinecone   │   │   Gemini     │   │  LangGraph   │
+│  Atlas  │   │ Vector Index │   │ Vision + LLM │   │  RAG Engine  │
+│ (Cloud) │   │  (Cloud)     │   │  (Cloud)     │   │  (In-Proc)   │
+├─────────┤   ├──────────────┤   ├──────────────┤   ├──────────────┤
+│ Users   │   │ prescription │   │ Image OCR    │   │ Multi-step   │
+│ Sessions│   │   -index     │   │ Embeddings   │   │ reasoning    │
+│ Messages│   │ 768-dim      │   │ Chat (Flash) │   │ Memory       │
+│ OTC     │   │ Cosine       │   │              │   │              │
+└─────────┘   └──────────────┘   └──────────────┘   └──────────────┘</div>
+
+<h2 class="sub">Data Flow</h2>
+<ol>
+  <li>User uploads a prescription image from the React UI.</li>
+  <li>FastAPI saves the file and forwards it to <strong>Gemini Vision</strong> for OCR.</li>
+  <li>The extracted JSON is run through a <strong>fuzzy drug matcher</strong> to correct typos.</li>
+  <li>Text chunks are embedded with <code>gemini-embedding-001</code> (768-dim) and stored in Pinecone.</li>
+  <li>Session metadata, user accounts, and chat history are persisted in MongoDB Atlas.</li>
+  <li>When the user chats, <strong>LangGraph</strong> orchestrates: retrieve from Pinecone → ground the answer → call Gemini Flash → save to memory.</li>
+</ol>
+
+<!-- ════════ 3. FEATURES ════════ -->
+<h1 class="section"><span class="num">03.</span>Features</h1>
+
+<h2 class="sub">3.1 Authentication</h2>
+<ul>
+  <li>Username + password registration with <strong>bcrypt password hashing</strong>.</li>
+  <li>Login session stored client-side in React Context.</li>
+  <li>Implemented in <code>src/auth.py</code> and <code>frontend/src/context/AuthContext.jsx</code>.</li>
+</ul>
+
+<h2 class="sub">3.2 Prescription Upload &amp; Vision Extraction</h2>
+<ul>
+  <li>Drag-and-drop "Neural Upload Zone" UI.</li>
+  <li>Backend preprocessing pipeline: grayscale, deblur, contrast enhancement (Pillow).</li>
+  <li>Gemini Vision returns structured JSON: <code>{date, medicines:[…], notes, clinical_summary}</code>.</li>
+</ul>
+
+<h2 class="sub">3.3 Guardian Safety Shield</h2>
+<ul>
+  <li><strong>DDI Check</strong>: cross-references active medications for known interactions.</li>
+  <li><strong>Generic Finder</strong>: suggests cheaper bioequivalent alternatives.</li>
+  <li><strong>Food/Diet Warnings</strong>: lists what to avoid for each drug.</li>
+  <li><strong>Lifestyle Tips</strong>: hydration, sleep, side-effect tracking.</li>
+</ul>
+
+<h2 class="sub">3.4 OTC (Over-The-Counter) Safety</h2>
+<ul>
+  <li>Pre-loaded knowledge base of <strong>41 common OTC medicines</strong> (paracetamol, ibuprofen, antacids, etc.).</li>
+  <li>Vector search over Pinecone namespace <code>otc_medicines</code>.</li>
+  <li>LLM-driven cross-check: <em>"Is it safe to take Crocin with my current prescription?"</em></li>
+</ul>
+
+<h2 class="sub">3.5 Conversational RAG Chat</h2>
+<ul>
+  <li>LangGraph state machine: <em>retrieve → reason → respond</em>.</li>
+  <li>Multi-language support (response language switcher).</li>
+  <li>Chat history persisted per session.</li>
+</ul>
+
+<h2 class="sub">3.6 Patient Tools</h2>
+<ul>
+  <li><strong>PDF Export</strong> of cleaned prescription (jsPDF).</li>
+  <li><strong>QR Handshake</strong> — share prescription text instantly with pharmacist.</li>
+  <li><strong>Dosage Timeline</strong> — 24-hour visual breakdown of intake schedule.</li>
+  <li><strong>Browser Notifications</strong> for dose reminders.</li>
+</ul>
+
+<!-- ════════ 4. DATABASE SCHEMA ════════ -->
+<h1 class="section"><span class="num">04.</span>Database Schema</h1>
+
+<h2 class="sub">4.1 MongoDB Atlas — <code>prescription_db</code></h2>
+
+<h3>Collection: <code>users</code></h3>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>_id</code></td><td>ObjectId</td><td>MongoDB auto-id</td></tr>
+    <tr><td><code>username</code></td><td>string (unique)</td><td>Login identifier</td></tr>
+    <tr><td><code>password_hash</code></td><td>string</td><td>bcrypt hash</td></tr>
+    <tr><td><code>created_at</code></td><td>Date</td><td>Account creation timestamp</td></tr>
+  </tbody>
+</table>
+
+<h3>Collection: <code>sessions</code></h3>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>session_id</code></td><td>UUID string</td><td>Unique session identifier</td></tr>
+    <tr><td><code>user_id</code></td><td>string</td><td>FK → <code>users.username</code></td></tr>
+    <tr><td><code>prescription_id</code></td><td>UUID string</td><td>FK → Pinecone vector group</td></tr>
+    <tr><td><code>title</code></td><td>string</td><td>e.g. "Medications: Paracetamol, Amoxicillin…"</td></tr>
+    <tr><td><code>filename</code></td><td>string</td><td>Original uploaded filename</td></tr>
+    <tr><td><code>details</code></td><td>string</td><td>Human-readable summary</td></tr>
+    <tr><td><code>extracted_data</code></td><td>object</td><td>Full JSON from Gemini Vision</td></tr>
+    <tr><td><code>summary</code></td><td>string</td><td>Optional rolling summary</td></tr>
+    <tr><td><code>created_at</code></td><td>Date</td><td>Creation timestamp</td></tr>
+    <tr><td><code>last_active</code></td><td>Date</td><td>Last interaction timestamp</td></tr>
+  </tbody>
+</table>
+
+<h3>Collection: <code>messages</code></h3>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>session_id</code></td><td>string</td><td>FK → <code>sessions.session_id</code></td></tr>
+    <tr><td><code>role</code></td><td>enum</td><td><code>user</code> / <code>assistant</code></td></tr>
+    <tr><td><code>content</code></td><td>string</td><td>Message body</td></tr>
+    <tr><td><code>timestamp</code></td><td>Date</td><td>Message timestamp</td></tr>
+  </tbody>
+</table>
+
+<h3>Collection: <code>otc_results</code> (cached LLM analyses)</h3>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>session_id</code></td><td>string</td><td>FK → <code>sessions.session_id</code></td></tr>
+    <tr><td><code>result</code></td><td>object</td><td>Structured safety report</td></tr>
+    <tr><td><code>timestamp</code></td><td>Date</td><td>Cache timestamp</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sub">4.2 Pinecone Vector Database</h2>
+<table>
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Index name</td><td><code>prescription-index</code></td></tr>
+    <tr><td>Dimension</td><td>768</td></tr>
+    <tr><td>Metric</td><td>cosine</td></tr>
+    <tr><td>Cloud / Region</td><td>AWS / <code>us-east-1</code></td></tr>
+    <tr><td>Embedding model</td><td><code>models/gemini-embedding-001</code> (truncated to 768-dim)</td></tr>
+  </tbody>
+</table>
+<p><strong>Namespaces:</strong></p>
+<ul>
+  <li><em>(default)</em> — per-prescription text chunks, filtered by <code>prescription_id</code>.</li>
+  <li><code>otc_medicines</code> — 41 OTC drug descriptions for safety search.</li>
+</ul>
+
+<!-- ════════ 5. API DOCUMENTATION ════════ -->
+<h1 class="section"><span class="num">05.</span>API Documentation</h1>
+
+<p>Base URL: <code>http://localhost:8000</code></p>
+
+<table>
+  <thead><tr><th style="width:80px">Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><span class="pill pill-method-post">POST</span></td><td><code>/api/auth/register</code></td><td>Create a new user account</td></tr>
+    <tr><td><span class="pill pill-method-post">POST</span></td><td><code>/api/auth/login</code></td><td>Authenticate and start a session</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/prescriptions/list?username=</code></td><td>List all prescriptions for a user</td></tr>
+    <tr><td><span class="pill pill-method-post">POST</span></td><td><code>/api/prescriptions/upload</code></td><td>Upload image, extract data, store</td></tr>
+    <tr><td><span class="pill pill-method-post">POST</span></td><td><code>/api/prescriptions/guardian</code></td><td>Run DDI / food / generics analysis</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/sessions/{prescription_id}?username=</code></td><td>Fetch / create chat session</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/chat/history/{session_id}</code></td><td>Load chat history</td></tr>
+    <tr><td><span class="pill pill-method-post">POST</span></td><td><code>/api/chat</code></td><td>Send a question, run LangGraph RAG</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/otc/list</code></td><td>Get the 41-item OTC catalogue</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/otc/search?q=</code></td><td>Semantic search over OTC database</td></tr>
+    <tr><td><span class="pill pill-method-post">POST</span></td><td><code>/api/otc/check</code></td><td>LLM-driven interaction check (cached)</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/otc/result/{session_id}</code></td><td>Retrieve cached OTC result</td></tr>
+    <tr><td><span class="pill pill-method-get">GET</span></td><td><code>/api/health</code></td><td>Service health probe</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sub">Sample Request — Register</h2>
+<pre><code>POST /api/auth/register
+Content-Type: application/json
+
+{ "username": "deepali", "password": "Strong123!" }
+
+→ 200 OK
+{ "success": true, "message": "User registered successfully." }</code></pre>
+
+<h2 class="sub">Sample Request — Chat</h2>
+<pre><code>POST /api/chat
+Content-Type: application/json
+
+{
+  "question": "Can I drink coffee while taking this medicine?",
+  "prescription_id": "f4a1b...c8",
+  "session_id": "9b2e...11",
+  "language": "English"
+}
+
+→ 200 OK
+{ "answer": "Caffeine may reduce the absorption of..." }</code></pre>
+
+<!-- ════════ 6. UI SCREENSHOTS ════════ -->
+<h1 class="section"><span class="num">06.</span>UI Screenshots</h1>
+
+<h2 class="sub">6.1 Login Page (live capture from running app)</h2>
+<div class="screenshot">
+  <img src="report_assets/login.png" alt="Login Page">
+  <div class="caption">React frontend rendered at http://localhost:5173/</div>
+</div>
+
+<h2 class="sub">6.2 Dashboard</h2>
+<div class="placeholder">[ Capture after logging in — drop the image as <code>report_assets/dashboard.png</code> and re-generate ]</div>
+
+<h2 class="sub">6.3 Prescription Upload View</h2>
+<div class="placeholder">[ Capture during the "Neural Upload Zone" interaction — drop as <code>report_assets/upload.png</code> ]</div>
+
+<h2 class="sub">6.4 Chat / Guardian Analysis</h2>
+<div class="placeholder">[ Capture an active chat with the Guardian Safety Shield results — drop as <code>report_assets/chat.png</code> ]</div>
+
+<h2 class="sub">6.5 OTC List</h2>
+<div class="placeholder">[ Capture the OTC list page — drop as <code>report_assets/otc.png</code> ]</div>
+
+<blockquote><strong>How to capture more screenshots:</strong> with both servers running, open <code>http://localhost:5173/</code> in your browser, take screenshots with <code>Win + Shift + S</code>, save them in the <code>report_assets/</code> folder using the names above, then re-export the PDF.</blockquote>
+
+<!-- ════════ 7. AI USAGE REPORT ════════ -->
+<h1 class="section"><span class="num">07.</span>AI Usage Report</h1>
+
+<h2 class="sub">7.1 Tools Used</h2>
+<ul>
+  <li><strong>Cursor IDE</strong> with <strong>Claude Opus 4.7</strong> as the primary AI pair-programmer.</li>
+  <li><strong>Google Gemini 2.5 Flash</strong> as the runtime LLM inside the application itself.</li>
+  <li><code>gemini-embedding-001</code> for vector embeddings.</li>
+</ul>
+
+<h2 class="sub">7.2 Example Prompts I Used in Cursor</h2>
+<table>
+  <thead><tr><th style="width:30px">#</th><th>Prompt</th><th>What the AI Did</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><em>"Run this project"</em></td><td>Inspected <code>package.json</code>, <code>requirements.txt</code>, <code>server.py</code>; created a Python venv; installed deps; started both servers; ran a health probe.</td></tr>
+    <tr><td>2</td><td><em>"For all these 3 APIs, what websites do I have to visit?"</em></td><td>Listed Google AI Studio, Pinecone Console, MongoDB Atlas with step-by-step signup instructions.</td></tr>
+    <tr><td>3</td><td><em>"Here are my Atlas API keys, now go and configure everything yourself"</em></td><td>Drove the Atlas Admin API end-to-end: listed orgs/projects, created a database user, added IP allowlist, fetched the SRV connection string, wrote <code>.env</code>.</td></tr>
+    <tr><td>4</td><td><em>"Database not available. Please check your MONGO_URI"</em></td><td>Diagnosed an orphan worker process bound to the same port as the new backend, killed it, verified login/register against Atlas.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sub">7.3 AI-Generated Code vs. Manual Code</h2>
+<table>
+  <thead><tr><th>Component</th><th>Origin</th></tr></thead>
+  <tbody>
+    <tr><td>Original <code>src/extractor.py</code>, <code>vector_store.py</code>, <code>graph.py</code> (core pipeline)</td><td>Hand-written / starter project code</td></tr>
+    <tr><td>Atlas auto-provisioning (curl + JSON payloads)</td><td>AI-generated end-to-end</td></tr>
+    <tr><td>Embedding model migration (<code>text-embedding-004</code> → <code>gemini-embedding-001</code> with <code>output_dimensionality=768</code>)</td><td>AI diagnosed + applied the patch</td></tr>
+    <tr><td>Windows venv + dependency repair (<code>@rolldown/binding-win32-x64-msvc</code>)</td><td>AI-generated commands</td></tr>
+    <tr><td><code>.env</code> file structure</td><td>AI-generated</td></tr>
+    <tr><td>Frontend React components</td><td>Pre-existing in repo</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sub">7.4 Issues Faced (and How AI Helped)</h2>
+<ol>
+  <li><strong>Global Python install failed on Windows</strong> with a <code>WinError 2</code> while writing <code>filetype.exe.deleteme</code>. → AI suggested switching to a project-local <code>.venv</code>. Resolved.</li>
+  <li><strong>Vite dev server crashed</strong> with <em>"Cannot find module <code>@rolldown/binding-win32-x64-msvc</code>"</em>. → AI installed the missing optional native binding with <code>npm install --no-save</code>.</li>
+  <li><strong>PowerShell does not support <code>&amp;&amp;</code></strong> for command chaining. → AI rewrote chained commands using <code>;</code> and <code>if ($LASTEXITCODE)</code> guards.</li>
+  <li><strong>MongoDB MSI install hung</strong> because the shell was not elevated (Medium Mandatory Level). → AI explained the UAC limitation honestly and switched to MongoDB Atlas via Admin API.</li>
+  <li><strong>Atlas API key had read-only permissions</strong> (<code>GROUP_READ_ONLY</code>). → AI guided the elevation to <em>Organization Owner</em> in the UI, then automated the rest.</li>
+  <li><strong>Gemini <code>text-embedding-004</code> returned 404</strong> — the model has been renamed. → AI queried <code>https://generativelanguage.googleapis.com/v1beta/models</code>, found <code>gemini-embedding-001</code>, patched <code>vector_store.py</code>, and used <code>output_dimensionality=768</code> to keep the existing Pinecone index compatible.</li>
+  <li><strong>Two backend processes bound to port 8000</strong> (orphan from a previous launch). → AI traced parent/child PIDs with <code>Get-CimInstance Win32_Process</code>, killed the zombie, confirmed register/login worked end-to-end against Atlas.</li>
+</ol>
+
+<h2 class="sub">7.5 Reflection</h2>
+<p><strong>Did AI help?</strong> Significantly. Tasks that would have taken hours of documentation reading (the Atlas Admin API, the embedding model migration, debugging Windows port-binding) were reduced to minutes. AI was best at cross-cutting work that required reading log output, hitting REST APIs, and editing source files in a single coordinated step.</p>
+
+<p><strong>What I learned:</strong></p>
+<ul>
+  <li>How to provision cloud infrastructure (MongoDB Atlas) entirely through a REST API rather than the UI.</li>
+  <li>The mechanics of vector embeddings, dimensionality, and why an embedding model upgrade can break a vector index.</li>
+  <li>LangGraph's state-machine model for building RAG pipelines vs. naive single-shot LLM calls.</li>
+  <li>bcrypt + Mongo for authentication, FastAPI + Pydantic for typed REST endpoints.</li>
+  <li>The importance of process hygiene on Windows — orphaned child processes can silently break the system long after the parent is gone.</li>
+  <li>That AI is a force multiplier but <strong>never</strong> a substitute for understanding the problem: every fix had to be verified by reading actual log output and HTTP responses.</li>
+</ul>
+
+<p><strong>What AI could not do:</strong></p>
+<ul>
+  <li>Sign me up to a third-party service (no browser automation).</li>
+  <li>Elevate permissions on Windows (UAC must be approved by a human).</li>
+  <li>Replace the need to read the actual error output — the user (or I) had to feed log lines back in for diagnosis.</li>
+</ul>
+
+<div class="end">— END OF REPORT —</div>
+
+</body>
+</html>
